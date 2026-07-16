@@ -5,7 +5,18 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>FLEX Graduation Celebration &mdash; Program</title>
 <meta name="description" content="FLEX Graduation Celebration digital program. Scroll to view each page." />
-<link rel="stylesheet" href="assets/css/style.css?v=2" />
+<link rel="stylesheet" href="assets/css/style.css?v=3" />
+<script>
+  // Cutoff: July 23, 2026 at 6:00 PM US Central (CDT = UTC-5) => 23:00 UTC.
+  // Date.UTC month is 0-indexed, so 6 = July. Using a fixed UTC instant keeps
+  // the cutoff identical for every visitor regardless of their local timezone.
+  (function () {
+    var CUTOFF_UTC_MS = Date.UTC(2026, 6, 23, 23, 0, 0);
+    if (Date.now() >= CUTOFF_UTC_MS) {
+      document.documentElement.className = 'expired';
+    }
+  })();
+</script>
 </head>
 <body>
   <main class="page-shell">
@@ -19,6 +30,13 @@
     </div>
 
     <div class="hint">Scroll to read each page &middot; pinch to zoom</div>
+
+    <section id="expired" aria-hidden="true">
+      <div class="expired-card">
+        <div class="expired-title">This program has ended.</div>
+        <div class="expired-sub">Thank you for celebrating with us!</div>
+      </div>
+    </section>
   </main>
 </body>
 </html>
